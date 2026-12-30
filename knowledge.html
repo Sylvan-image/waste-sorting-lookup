@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分类知识｜垃圾分类查询台</title>
+  <meta name="description" content="查看四分类物品的别名、可回收判断与投放提示。">
+  <meta property="og:title" content="分类知识｜垃圾分类查询台">
+  <meta property="og:description" content="四类物品的别名、可回收判断与投放提示。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/cat-other.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="分类知识｜垃圾分类查询台">
+  <meta name="twitter:description" content="四类物品的别名、可回收判断与投放提示。">
+  <meta name="twitter:image" content="images/cat-other.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" data-page="knowledge">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="垃圾分类查询台首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-cell brand-cell--recyclable"></span>
+          <span class="brand-cell brand-cell--hazardous"></span>
+          <span class="brand-cell brand-cell--kitchen"></span>
+          <span class="brand-cell brand-cell--other"></span>
+        </span>
+        <span class="brand-name">垃圾分类</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link" href="index.html">查询</a>
+        <a class="nav-link is-active" href="knowledge.html" aria-current="page">知识</a>
+        <a class="nav-link" href="quiz.html">自测</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开导航菜单">
+        <span class="nav-toggle-line" aria-hidden="true"></span>
+        <span class="nav-toggle-line" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu-nav" aria-label="移动端导航">
+        <a class="mobile-menu-link" href="index.html">查询</a>
+        <a class="mobile-menu-link" href="knowledge.html" aria-current="page">知识</a>
+        <a class="mobile-menu-link" href="quiz.html">自测</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container page-head-row">
+        <h1>分类知识</h1>
+        <p class="meta">已收录 <strong id="knowledgeTotal">--</strong> 条，当前 <strong id="visibleCount">--</strong> 条</p>
+      </div>
+    </section>
+
+    <section class="knowledge-tools" aria-label="筛选与统计">
+      <div class="container">
+        <form class="filter-form" id="knowledgeFilterForm">
+          <div class="filter-field">
+            <label for="categoryFilter">分类</label>
+            <select id="categoryFilter" name="category">
+              <option value="">全部分类</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="knowledgeSearch">关键词</label>
+            <input id="knowledgeSearch" name="keyword" type="search" autocomplete="off" placeholder="物品或别名">
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-primary" id="applyFilter">筛选</button>
+            <button type="button" class="btn btn-secondary" id="resetFilter">重置</button>
+          </div>
+        </form>
+
+        <div class="stats-grid" id="categoryStats" aria-label="分类数量"></div>
+      </div>
+    </section>
+
+    <section class="records" aria-labelledby="records-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="records-title">全部记录</h2>
+          <span class="meta" id="knowledgeCount">--</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table knowledge-table">
+            <caption class="visually-hidden">四分类物品收录明细</caption>
+            <thead>
+              <tr>
+                <th scope="col">物品</th>
+                <th scope="col">别名</th>
+                <th scope="col">分类</th>
+                <th scope="col">可回收</th>
+                <th scope="col" class="num">参考分</th>
+                <th scope="col">投放提示</th>
+              </tr>
+            </thead>
+            <tbody id="itemTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>垃圾分类查询台</p>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">查询</a>
+        <a href="quiz.html">自测</a>
+        <a href="#top">顶部</a>
+      </nav>
+      <p class="footer-meta">本地演示，图片 Pexels License</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+

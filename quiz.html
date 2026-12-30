@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投放自测｜垃圾分类查询台</title>
+  <meta name="description" content="八道四分类判断题，提交后显示对错、得分与投放提示。">
+  <meta property="og:title" content="投放自测｜垃圾分类查询台">
+  <meta property="og:description" content="八道四分类判断题，提交后显示对错、得分与投放提示。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/cat-kitchen.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="投放自测｜垃圾分类查询台">
+  <meta name="twitter:description" content="八道四分类判断题，提交后显示对错、得分与投放提示。">
+  <meta name="twitter:image" content="images/cat-kitchen.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" data-page="quiz">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="垃圾分类查询台首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-cell brand-cell--recyclable"></span>
+          <span class="brand-cell brand-cell--hazardous"></span>
+          <span class="brand-cell brand-cell--kitchen"></span>
+          <span class="brand-cell brand-cell--other"></span>
+        </span>
+        <span class="brand-name">垃圾分类</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link" href="index.html">查询</a>
+        <a class="nav-link" href="knowledge.html">知识</a>
+        <a class="nav-link is-active" href="quiz.html" aria-current="page">自测</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开导航菜单">
+        <span class="nav-toggle-line" aria-hidden="true"></span>
+        <span class="nav-toggle-line" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu-nav" aria-label="移动端导航">
+        <a class="mobile-menu-link" href="index.html">查询</a>
+        <a class="mobile-menu-link" href="knowledge.html">知识</a>
+        <a class="mobile-menu-link" href="quiz.html" aria-current="page">自测</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container page-head-row">
+        <h1>投放自测</h1>
+        <p class="meta" id="quizStatus">第 1 / 8 题</p>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz-panel" aria-labelledby="quiz-title">
+      <div class="container quiz-container">
+        <h2 class="visually-hidden" id="quiz-title">投放自测题目</h2>
+
+        <div class="quiz-body" id="quizBody">
+          <p class="quiz-instruction">选择分类</p>
+          <p class="quiz-item-name" id="quizItemName">--</p>
+          <p class="quiz-item-alias" id="quizItemAlias">--</p>
+
+          <form id="quizForm">
+            <fieldset class="quiz-fieldset">
+              <legend class="visually-hidden">选择投放类别</legend>
+              <div class="quiz-options" id="quizOptions"></div>
+            </fieldset>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary" id="submitAnswer">提交</button>
+              <button type="button" class="btn btn-secondary" id="nextQuestion" disabled>下一题</button>
+            </div>
+          </form>
+
+          <div class="feedback is-initial" id="answerFeedback" aria-live="polite">--</div>
+        </div>
+
+        <div class="quiz-summary" id="quizSummary" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-labelledby="score-title">
+      <div class="container score-inner">
+        <div class="score-main">
+          <h2 class="score-label" id="score-title">本轮得分</h2>
+          <p class="score-number"><strong id="scoreValue">--</strong><span>分</span></p>
+          <p class="meta">满分 <span id="quizMaxScore">--</span> 分，答对一题 <span id="quizPointNote">--</span> 分</p>
+        </div>
+
+        <div class="score-stats">
+          <div class="score-stat">
+            <span>已答</span>
+            <strong><span id="answeredCount">--</span> / <span id="answeredTotal">--</span></strong>
+          </div>
+          <div class="score-stat">
+            <span>答对</span>
+            <strong><span id="correctCount">--</span></strong>
+          </div>
+          <div class="score-stat">
+            <span>正确率</span>
+            <strong><span id="accuracyValue">--</span></strong>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <span class="progress-fill" id="quizProgress"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>垃圾分类查询台</p>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">查询</a>
+        <a href="knowledge.html">知识</a>
+        <a href="#top">顶部</a>
+      </nav>
+      <p class="footer-meta">本地演示，图片 Pexels License</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>垃圾查询｜垃圾分类查询台</title>
+    <meta
+      name="description"
+      content="按名称或别名查询垃圾分类、可回收判断与投放提示。"
+    />
+    <meta property="og:title" content="垃圾查询｜垃圾分类查询台" />
+    <meta
+      property="og:description"
+      content="按名称或别名查询四分类与投放提示。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/cat-recyclable.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="物品查询｜垃圾分类查询台" />
+    <meta
+      name="twitter:description"
+      content="按名称或别名查询四分类与投放提示。"
+    />
+    <meta name="twitter:image" content="images/cat-recyclable.jpg" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top" data-page="search">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="index.html" aria-label="垃圾分类查询台首页">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-cell brand-cell--recyclable"></span>
+            <span class="brand-cell brand-cell--hazardous"></span>
+            <span class="brand-cell brand-cell--kitchen"></span>
+            <span class="brand-cell brand-cell--other"></span>
+          </span>
+          <span class="brand-name">垃圾分类</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a class="nav-link is-active" href="index.html" aria-current="page"
+            >查询</a
+          >
+          <a class="nav-link" href="knowledge.html">知识</a>
+          <a class="nav-link" href="quiz.html">自测</a>
+        </nav>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="打开导航菜单"
+        >
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="mobile-menu-nav" aria-label="移动端导航">
+          <a class="mobile-menu-link" href="index.html" aria-current="page"
+            >查询</a
+          >
+          <a class="mobile-menu-link" href="knowledge.html">知识</a>
+          <a class="mobile-menu-link" href="quiz.html">自测</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="intro">
+        <div class="container">
+          <h1>垃圾查询</h1>
+          <form class="search-form" id="searchForm" role="search">
+            <label class="visually-hidden" for="searchInput">废品名称</label>
+            <input
+              id="searchInput"
+              name="query"
+              type="search"
+              autocomplete="off"
+              placeholder="搜索废品或别名"
+            />
+            <button type="button" class="btn btn-primary" id="searchButton">
+              搜索
+            </button>
+          </form>
+          <div class="search-meta">
+            <div class="sample-row">
+              <span class="sample-label">常用</span>
+              <div class="sample-list" id="sampleQueries"></div>
+            </div>
+            <button type="button" class="text-button" id="clearButton">
+              清空
+            </button>
+          </div>
+          <p class="meta">
+            本地收录 <strong id="totalCount">--</strong> 条，<strong
+              id="categoryCountFact"
+              >--</strong
+            >
+            个分类
+          </p>
+        </div>
+      </section>
+
+      <section class="categories" aria-labelledby="categories-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="categories-title">按分类查看</h2>
+            <p class="meta">点击查看规则</p>
+          </div>
+          <ul class="category-grid" id="categoryShortcuts"></ul>
+        </div>
+      </section>
+
+      <section class="results" id="workspace" aria-labelledby="results-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="results-title">查询结果</h2>
+            <span class="meta" id="resultCount">--</span>
+          </div>
+          <div
+            class="result-summary is-initial"
+            id="resultSummary"
+            aria-live="polite"
+          >
+            --
+          </div>
+          <div class="table-scroll">
+            <table class="data-table result-table">
+              <caption class="visually-hidden">
+                查询到的物品分类结果
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">物品</th>
+                  <th scope="col">分类</th>
+                  <th scope="col">可回收</th>
+                  <th scope="col" class="num">参考分</th>
+                  <th scope="col">投放提示</th>
+                </tr>
+              </thead>
+              <tbody id="resultTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      class="dialog category-dialog"
+      id="categoryDialog"
+      aria-labelledby="categoryDialogTitle"
+    >
+      <button
+        type="button"
+        class="dialog-close"
+        id="closeCategoryDialog"
+        aria-label="关闭分类说明"
+      >
+        关闭
+      </button>
+      <div id="categoryDialogBody"></div>
+    </dialog>
+
+    <dialog
+      class="dialog modal"
+      id="addItemDialog"
+      aria-labelledby="addItemTitle"
+    >
+      <form class="modal-form" id="addItemForm" novalidate>
+        <header class="modal-head">
+          <h2 id="addItemTitle">添加物品</h2>
+          <button type="button" class="text-button" id="closeAddItem">
+            关闭
+          </button>
+        </header>
+        <div class="modal-body">
+          <p class="modal-intro">提交后立即查询。</p>
+
+          <div class="field">
+            <label for="newItemName"
+              >物品名称 <span class="field-required">必填</span></label
+            >
+            <input
+              id="newItemName"
+              name="name"
+              type="text"
+              required
+              aria-required="true"
+              maxlength="40"
+              autocomplete="off"
+              aria-describedby="newItemNameError"
+            />
+            <p class="field-error" id="newItemNameError" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="newItemAliases"
+              >别名 <span class="field-optional">选填</span></label
+            >
+            <input
+              id="newItemAliases"
+              name="aliases"
+              type="text"
+              autocomplete="off"
+              placeholder="用 / 分隔"
+              aria-describedby="newItemAliasesHint"
+            />
+            <p class="field-hint" id="newItemAliasesHint">用 / 分隔。</p>
+          </div>
+
+          <div class="field">
+            <label for="newItemCategory"
+              >分类 <span class="field-required">必填</span></label
+            >
+            <select
+              id="newItemCategory"
+              name="category"
+              required
+              aria-required="true"
+            >
+              <option value="可回收物">可回收物</option>
+              <option value="有害垃圾">有害垃圾</option>
+              <option value="厨余垃圾">厨余垃圾</option>
+              <option value="其他垃圾">其他垃圾</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="newItemTip"
+              >投放提示 <span class="field-required">必填</span></label
+            >
+            <textarea
+              id="newItemTip"
+              name="tip"
+              rows="3"
+              required
+              aria-required="true"
+              maxlength="160"
+              aria-describedby="newItemTipError"
+            ></textarea>
+            <p class="field-error" id="newItemTipError" aria-live="polite"></p>
+          </div>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-secondary" id="cancelAddItem">
+            取消
+          </button>
+          <button type="submit" class="btn btn-primary" id="submitAddItem">
+            提交
+          </button>
+        </footer>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>垃圾分类查询台</p>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="knowledge.html">知识</a>
+          <a href="quiz.html">自测</a>
+          <a href="#top">顶部</a>
+        </nav>
+        <p class="footer-meta">本地演示，图片 Pexels License</p>
+      </div>
+    </footer>
+  </body>
+</html>
