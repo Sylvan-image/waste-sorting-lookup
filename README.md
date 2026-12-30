@@ -1,4 +1,3 @@
-```markdown
 # 垃圾分类查询台 · Waste Sorting Lookup
 
 一个纯前端的垃圾分类查询工具：查物品归哪类、看分类知识、做投放自测。  
@@ -69,4 +68,3 @@ python -m http.server 8000
 ## License
 
 MIT
-```
